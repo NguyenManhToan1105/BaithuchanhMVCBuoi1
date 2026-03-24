@@ -1,0 +1,137 @@
+﻿@model ShopMVC.Models.SanPham
+
+@{
+    ViewBag.Title = "Thêm sản phẩm mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #2c3e50;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .btn-submit {
+        background: #27ae60;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .btn-submit:hover {
+            background: #229954;
+        }
+
+    .image-preview {
+        margin-top: 10px;
+        max-width: 200px;
+        display: none;
+    }
+
+        .image-preview img {
+            width: 100%;
+            border-radius: 5px;
+        }
+</style>
+
+<div class="form-container">
+    <h3>➕ Thêm sản phẩm mới</h3>
+    <hr />
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TenSanPham, "Tên sản phẩm *", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.TenSanPham, new { @class = "form-control", placeholder = "Nhập tên sản phẩm..." })
+            @Html.ValidationMessageFor(model => model.TenSanPham, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Gia, "Giá bán *", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.Gia, new { @class = "form-control", placeholder = "Nhập giá bán...", type = "number", step = "0.01" })
+            @Html.ValidationMessageFor(model => model.Gia, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.GiaGoc, "Giá gốc", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.GiaGoc, new { @class = "form-control", placeholder = "Nhập giá gốc...", type = "number", step = "0.01" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PhanTramGiam, "Phần trăm giảm giá", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.PhanTramGiam, new { @class = "form-control", placeholder = "Nhập % giảm giá...", type = "number", step = "0.01" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.HinhAnh, "URL hình ảnh", new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.HinhAnh, new
+            {
+                @class = "form-control",
+                placeholder = "https://example.com/image.jpg",
+                id = "imageUrl",
+                onchange = "previewImage()"
+            })
+            <small class="text-muted">Nhập URL hình ảnh từ internet (Pixabay, Unsplash, ...)</small>
+
+            <div id="imagePreview" class="image-preview">
+                <img id="previewImg" src="" alt="Preview">
+                <p class="text-muted mt-1">Xem trước hình ảnh</p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MoTa, "Mô tả sản phẩm", new { @class = "form-label" })
+            @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = 4, placeholder = "Nhập mô tả chi tiết..." })
+        </div>
+
+        <button type="submit" class="btn-submit">💾 Lưu sản phẩm</button>
+
+        @Html.ActionLink("← Quay lại", "Info", null, new { @class = "btn btn-secondary", style = "margin-left: 10px;" })
+    }
+</div>
+
+<script>
+    function previewImage() {
+        var url = document.getElementById('imageUrl').value;
+        var preview = document.getElementById('imagePreview');
+        var img = document.getElementById('previewImg');
+
+        if (url) {
+            img.src = url;
+            preview.style.display = 'block';
+
+            img.onerror = function () {
+                img.src = 'https://via.placeholder.com/200x200?text=Invalid+URL';
+            }
+        } else {
+            preview.style.display = 'none';
+        }
+    }
+</script>

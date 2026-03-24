@@ -1,0 +1,23 @@
+# Build results
+bin/
+obj/
+.vs/
+*.dll
+*.exe
+*.pdb
+
+# NuGet
+packages/
+.nuget/
+
+# User-specific
+*.user
+*.suo
+
+# IDE
+.vscode/
+.idea/
+
+# Database
+*.mdf
+*.ldf
